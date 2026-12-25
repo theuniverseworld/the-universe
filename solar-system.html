@@ -1,0 +1,396 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solar System | THE UNIVERSE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #02040d;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 22px 7%;
+    background: #080d1d;
+    border-bottom: 1px solid #233454;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 23px;
+    color: #63caff;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+header a {
+    color: #c4d9ff;
+    text-decoration: none;
+}
+
+.container {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 55px);
+    color: #70cfff;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #9eafd0;
+    margin-bottom: 25px;
+}
+
+.space {
+    width: 100%;
+    height: 650px;
+    position: relative;
+    overflow: hidden;
+    background:
+    radial-gradient(ellipse at center,
+    #111c3b 0%, #050a19 48%, #02040d 100%);
+}
+
+/* SUN */
+.sun {
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle,
+    #fff9ad 0%, #ffba24 35%, #ff5700 75%);
+    box-shadow:
+    0 0 30px #ffb52e,
+    0 0 75px #ff7900,
+    0 0 140px #ff4d00;
+}
+
+/* ORBITS */
+.orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border: 1px solid rgba(140, 180, 255, 0.23);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotateOrbit linear infinite;
+}
+
+@keyframes rotateOrbit {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* PLANETS */
+.planet {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: box-shadow .3s;
+}
+
+.planet:hover {
+    box-shadow: 0 0 25px white;
+}
+
+.mercury-orbit { width: 150px; height: 150px; animation-duration: 5s; }
+.venus-orbit { width: 210px; height: 210px; animation-duration: 8s; }
+.earth-orbit { width: 275px; height: 275px; animation-duration: 12s; }
+.mars-orbit { width: 345px; height: 345px; animation-duration: 17s; }
+.jupiter-orbit { width: 435px; height: 435px; animation-duration: 25s; }
+.saturn-orbit { width: 525px; height: 525px; animation-duration: 32s; }
+.uranus-orbit { width: 610px; height: 610px; animation-duration: 40s; }
+.neptune-orbit { width: 700px; height: 700px; animation-duration: 48s; }
+
+.mercury {
+    width: 12px; height: 12px;
+    background: radial-gradient(circle at 30% 30%, #c9c3b7, #625b56);
+}
+
+.venus {
+    width: 19px; height: 19px;
+    background: radial-gradient(circle at 30% 30%, #fff0ae, #b77732);
+}
+
+.earth {
+    width: 22px; height: 22px;
+    background: radial-gradient(circle at 30% 30%, #9be7ff, #1265ce 55%, #12421e);
+    box-shadow: 0 0 10px #288fff;
+}
+
+.mars {
+    width: 17px; height: 17px;
+    background: radial-gradient(circle at 30% 30%, #ffb17e, #a13a19);
+}
+
+.jupiter {
+    width: 49px; height: 49px;
+    background: repeating-linear-gradient(
+    0deg, #b87d50 0px, #f1d1a1 7px,
+    #a45b38 12px, #dfb68b 18px);
+}
+
+.saturn {
+    width: 40px; height: 40px;
+    background: repeating-linear-gradient(
+    0deg, #e8d5a0 0px, #bd9862 7px,
+    #ead8aa 13px);
+}
+
+.saturn::after {
+    content: "";
+    position: absolute;
+    width: 72px;
+    height: 20px;
+    border: 4px solid #cbb48b;
+    border-radius: 50%;
+    left: -20px;
+    top: 8px;
+    transform: rotate(-20deg);
+}
+
+.uranus {
+    width: 27px; height: 27px;
+    background: radial-gradient(circle at 30% 30%, #d5ffff, #4aabbf);
+}
+
+.neptune {
+    width: 27px; height: 27px;
+    background: radial-gradient(circle at 30% 30%, #7dcaff, #1436b9);
+}
+
+.info {
+    margin: 20px auto;
+    padding: 20px;
+    max-width: 550px;
+    background: #0c1428;
+    border: 1px solid #233e66;
+    border-radius: 12px;
+    min-height: 125px;
+}
+
+.info h2 {
+    color: #6acaff;
+    margin-bottom: 10px;
+}
+
+.info p {
+    color: #bdcce4;
+    line-height: 1.6;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #8194b5;
+}
+
+@media(max-width: 750px) {
+    .space {
+        height: 500px;
+    }
+
+    .orbit {
+        transform: translate(-50%, -50%) scale(.68);
+    }
+
+    @keyframes rotateOrbit {
+        from { transform: translate(-50%, -50%) scale(.68) rotate(0deg); }
+        to { transform: translate(-50%, -50%) scale(.68) rotate(360deg); }
+    }
+}.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: rgba(5, 10, 30, 0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.navbar .logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #55d6ff;
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+  <nav class="navbar">
+    <a class="logo" href="index.html">THE UNIVERSE</a>
+
+    <button class="menu-btn" id="menuBtn"
+      onclick="toggleMenu()" aria-expanded="false">
+      ☰
+    <script>
+function toggleMenu() {
+  const navLinks = document.getElementById("navLinks");
+  const menuBtn = document.getElementById("menuBtn");
+
+  navLinks.classList.toggle("active");
+
+  const isOpen = navLinks.classList.contains("active");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+}
+</script>  
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="solar-system.html">Solar System</a>
+      <a href="planet-explorer.html">Planets</a>
+      <a href="missions.html">Missions</a>
+      <a href="apod.html">Gallery</a>
+    </div>
+  </nav>
+</header>
+
+
+<div class="container">
+    <h1>THE SOLAR SYSTEM</h1>
+    <p class="subtitle">Explore our cosmic neighbourhood</p>
+</div>
+
+<div class="space">
+
+    <div class="sun" title="Sun"></div>
+
+    <div class="orbit mercury-orbit">
+        <div class="planet mercury" onclick="showPlanet('Mercury')"></div>
+    </div>
+
+    <div class="orbit venus-orbit">
+        <div class="planet venus" onclick="showPlanet('Venus')"></div>
+    </div>
+
+    <div class="orbit earth-orbit">
+        <div class="planet earth" onclick="showPlanet('Earth')"></div>
+    </div>
+
+    <div class="orbit mars-orbit">
+        <div class="planet mars" onclick="showPlanet('Mars')"></div>
+    </div>
+
+    <div class="orbit jupiter-orbit">
+        <div class="planet jupiter" onclick="showPlanet('Jupiter')"></div>
+    </div>
+
+    <div class="orbit saturn-orbit">
+        <div class="planet saturn" onclick="showPlanet('Saturn')"></div>
+    </div>
+
+    <div class="orbit uranus-orbit">
+        <div class="planet uranus" onclick="showPlanet('Uranus')"></div>
+    </div>
+
+    <div class="orbit neptune-orbit">
+        <div class="planet neptune" onclick="showPlanet('Neptune')"></div>
+    </div>
+
+</div>
+
+<div class="info" id="info">
+    <h2>Discover the Planets</h2>
+    <p>Click on any planet to discover interesting facts about it.</p>
+</div>
+
+<footer>
+    © 2026 THE UNIVERSE | Solar System Explorer
+</footer>
+
+<script>
+const planets = {
+    Mercury: "The smallest planet and the closest planet to the Sun.",
+    Venus: "The hottest planet in our solar system, with a thick atmosphere.",
+    Earth: "Our home planet, the only world known to support life.",
+    Mars: "The Red Planet, famous for its dusty surface and giant volcanoes.",
+    Jupiter: "The largest planet, known for its Great Red Spot.",
+    Saturn: "A gas giant famous for its spectacular ring system.",
+    Uranus: "An ice giant that rotates almost on its side.",
+    Neptune: "A distant ice giant with extremely powerful winds."
+};
+
+function showPlanet(name) {
+    document.getElementById("info").innerHTML =
+    "<h2>" + name + "</h2><p>" + planets[name] + "</p>";
+}
+</script>
+
+</body>
+</html>
+```

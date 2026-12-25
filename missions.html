@@ -1,0 +1,397 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Missions | THE UNIVERSE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#030611;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#080e20;
+ border-bottom:1px solid #23385c;
+}
+
+.logo{
+ color:#64cfff;
+ font-size:23px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+
+header a{
+ color:#a9d9ff;
+ text-decoration:none;
+}
+
+.hero{
+ text-align:center;
+ padding:75px 20px;
+ background:radial-gradient(ellipse,#17355d,transparent 70%);
+}
+
+.hero h1{
+ font-size:clamp(35px,7vw,65px);
+ color:#70cfff;
+ margin-bottom:18px;
+}
+
+.hero p{
+ color:#b2c5e0;
+ line-height:1.7;
+}
+
+.mission-section{
+ padding:40px 7%;
+}
+
+.mission-section h2{
+ color:#6acaff;
+ font-size:30px;
+ margin-bottom:25px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:25px;
+}
+
+.card{
+ background:#0b1428;
+ border:1px solid #203858;
+ border-radius:15px;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-7px);
+ border-color:#58caff;
+ box-shadow:0 0 22px #123e68;
+}
+
+.card img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ background:#101b31;
+}
+
+.content{
+ padding:20px;
+}
+
+.content h3{
+ color:#71cfff;
+ font-size:21px;
+ margin-bottom:12px;
+}
+
+.content p{
+ color:#b4c4dd;
+ line-height:1.7;
+ font-size:14px;
+}
+
+.status{
+ display:inline-block;
+ padding:7px 12px;
+ background:#123c32;
+ color:#6ef0b0;
+ border-radius:20px;
+ font-size:12px;
+ margin:13px 0;
+}
+
+button{
+ display:block;
+ margin-top:15px;
+ padding:11px 19px;
+ border:1px solid #55caff;
+ border-radius:22px;
+ background:#102c4b;
+ color:white;
+ cursor:pointer;
+}
+
+button:hover{
+ background:#1766a1;
+}
+
+.details{
+ display:none;
+ margin-top:15px;
+ padding:13px;
+ background:#14213a;
+ border-radius:10px;
+ color:#c4d5eb;
+ font-size:13px;
+ line-height:1.7;
+}
+
+.banner{
+ margin:40px 7%;
+ padding:35px;
+ text-align:center;
+ border:1px solid #25466d;
+ background:linear-gradient(120deg,#102447,#10122d);
+ border-radius:15px;
+}
+
+.banner h2{
+ color:#75ceff;
+ margin-bottom:15px;
+}
+
+.banner p{
+ color:#bacce5;
+ line-height:1.7;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ border-top:1px solid #203858;
+ color:#8498b8;
+}
+
+@media(max-width:600px){
+ header{gap:15px;flex-wrap:wrap}
+ .hero{padding:55px 15px}
+ .mission-section{padding:30px 5%}
+ .banner{margin:25px 5%;padding:25px}
+}.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: rgba(5, 10, 30, 0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.navbar .logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #55d6ff;
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a class="logo" href="index.html">THE UNIVERSE</a>
+
+    <button class="menu-btn" id="menuBtn"
+      onclick="toggleMenu()" aria-expanded="false">
+      ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="solar-system.html">Solar System</a>
+      <a href="planet-explorer.html">Planets</a>
+      <a href="missions.html">Missions</a>
+      <a href="apod.html">Gallery</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+<h1>SPACE MISSIONS</h1>
+<p>
+Humanity's greatest journeys beyond Earth.<br>
+Discover the spacecraft and missions exploring our universe.
+</p>
+</section>
+
+<section class="mission-section">
+<h2>Explore Famous Missions</h2>
+
+<div class="grid" id="missionGrid"></div>
+</section>
+
+<section class="banner">
+<h2>Beyond Our Planet</h2>
+<p>
+From exploring Mars to observing distant galaxies,
+space missions help humanity understand its place in the universe.
+Every discovery opens a new door to the unknown.
+</p>
+</section>
+
+<footer>
+© 2026 THE UNIVERSE | Space Mission Explorer
+</footer>
+
+<script>
+const missions=[
+{
+name:"Artemis Program",
+image:"https://images-assets.nasa.gov/image/AFRC2022-0158-010/AFRC2022-0158-010~orig.jpg",
+status:"Ongoing Program",
+description:"NASA's Artemis program aims to return humans to the Moon and prepare for future exploration of Mars.",
+details:"Agency: NASA | Destination: Moon | Goal: Sustainable human lunar exploration."
+},
+{
+name:"James Webb Space Telescope",
+image:"https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000109/GSFC_20171208_Archive_e000109~orig.jpg",
+status:"Operational",
+description:"A powerful space telescope observing the early universe, distant galaxies and exoplanets.",
+details:"Launch year: 2021 | Mission: Infrared astronomy | Location: Near Sun-Earth L2."
+},
+{
+name:"Perseverance Rover",
+image:"https://images-assets.nasa.gov/image/PIA24543/PIA24543~orig.jpg",
+status:"Active Mission",
+description:"A robotic rover exploring Mars and searching for signs of ancient microbial life.",
+details:"Agency: NASA | Landing: 2021 | Location: Jezero Crater, Mars."
+},
+{
+name:"Voyager 1",
+image:"https://images-assets.nasa.gov/image/PIA17046/PIA17046~orig.jpg",
+status:"Active Mission",
+description:"The farthest human-made spacecraft, exploring interstellar space.",
+details:"Launch year: 1977 | Agency: NASA | Destination: Interstellar space."
+},
+{
+name:"Hubble Space Telescope",
+image:"https://images-assets.nasa.gov/image/PIA18134/PIA18134~orig.jpg",
+status:"Operational",
+description:"A famous space telescope that has transformed our understanding of galaxies and stars.",
+details:"Launch year: 1990 | Agency: NASA and ESA | Orbit: Low Earth orbit."
+},
+{
+name:"Parker Solar Probe",
+image:"https://images-assets.nasa.gov/image/PIA22414/PIA22414~orig.jpg",
+status:"Active Mission",
+description:"A spacecraft studying the Sun's corona and solar wind from extremely close distances.",
+details:"Launch year: 2018 | Agency: NASA | Mission: Solar science."
+},
+{
+name:"Europa Clipper",
+image:"https://images-assets.nasa.gov/image/PIA19048/PIA19048~orig.jpg",
+status:"En Route",
+description:"A spacecraft travelling to study Jupiter's icy moon Europa and investigate its potential habitability.",
+details:"Launch year: 2024 | Agency: NASA | Destination: Jupiter's moon Europa."
+},
+{
+name:"New Horizons",
+image:"https://images-assets.nasa.gov/image/PIA19952/PIA19952~orig.jpg",
+status:"Active Mission",
+description:"A spacecraft that explored Pluto and continues studying distant objects in the Kuiper Belt.",
+details:"Launch year: 2006 | Agency: NASA | Destination: Kuiper Belt."
+}
+];
+
+const grid=document.getElementById("missionGrid");
+
+missions.forEach((mission,index)=>{
+const card=document.createElement("div");
+card.className="card";
+
+card.innerHTML=`
+<img src="${mission.image}"
+alt="${mission.name}"
+onerror="this.style.display='none'">
+
+<div class="content">
+<h3>${mission.name}</h3>
+<span class="status">${mission.status}</span>
+<p>${mission.description}</p>
+
+<button onclick="showDetails(${index})">
+Mission Details →
+</button>
+
+<div class="details" id="detail${index}">
+${mission.details}
+</div>
+</div>
+`;
+
+grid.appendChild(card);
+});
+
+function showDetails(index){
+const box=document.getElementById("detail"+index);
+box.style.display=
+box.style.display==="block"?"none":"block";
+}
+</script>
+<script>
+function toggleMenu() {
+  const navLinks = document.getElementById("navLinks");
+  const menuBtn = document.getElementById("menuBtn");
+
+  navLinks.classList.toggle("active");
+
+  const isOpen = navLinks.classList.contains("active");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+}
+</script>
+</body>
+</html>
+```

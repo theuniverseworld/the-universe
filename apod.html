@@ -1,0 +1,374 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Gallery | THE UNIVERSE</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body{
+ background:#030611;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#080e20;
+ border-bottom:1px solid #23385c;
+}
+
+.logo{
+ color:#64cfff;
+ font-size:23px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+
+header a{
+ color:#a9d9ff;
+ text-decoration:none;
+}
+
+.hero{
+ text-align:center;
+ padding:75px 20px;
+ background:radial-gradient(ellipse,#18355d,transparent 70%);
+}
+
+.hero h1{
+ font-size:clamp(38px,7vw,65px);
+ color:#70cfff;
+ margin-bottom:18px;
+}
+
+.hero p{
+ color:#b2c5e0;
+ line-height:1.8;
+}
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+ gap:25px;
+ padding:40px 7%;
+}
+
+.card{
+ background:#0b1428;
+ border:1px solid #203858;
+ border-radius:15px;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-7px);
+ border-color:#58caff;
+ box-shadow:0 0 25px #123e68;
+}
+
+.card img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ cursor:pointer;
+ display:block;
+}
+
+.content{
+ padding:20px;
+}
+
+.content h2{
+ color:#71cfff;
+ margin-bottom:12px;
+ font-size:21px;
+}
+
+.content p{
+ color:#b4c4dd;
+ line-height:1.7;
+ font-size:14px;
+}
+
+.tag{
+ display:inline-block;
+ margin-top:13px;
+ padding:7px 12px;
+ border-radius:20px;
+ background:#122b4b;
+ color:#75cfff;
+ font-size:12px;
+}
+
+.section-title{
+ padding:20px 7% 0;
+ color:#72cfff;
+ font-size:28px;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ border-top:1px solid #203858;
+ color:#8498b8;
+}
+
+/* IMAGE VIEWER */
+.viewer{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:rgba(0,0,0,.95);
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+.viewer img{
+ max-width:95%;
+ max-height:85vh;
+ object-fit:contain;
+ border-radius:10px;
+}
+
+.close{
+ position:absolute;
+ top:20px;
+ right:30px;
+ font-size:38px;
+ color:white;
+ cursor:pointer;
+}
+
+@media(max-width:600px){
+ header{gap:15px;flex-wrap:wrap}
+ .gallery{padding:25px 5%}
+ .hero{padding:55px 15px}
+}.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: rgba(5, 10, 30, 0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.navbar .logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #55d6ff;
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a class="logo" href="index.html">THE UNIVERSE</a>
+
+    <button class="menu-btn" id="menuBtn"
+      onclick="toggleMenu()" aria-expanded="false">
+      ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="solar-system.html">Solar System</a>
+      <a href="planet-explorer.html">Planets</a>
+      <a href="missions.html">Missions</a>
+      <a href="apod.html">Gallery</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+<h1>COSMIC GALLERY</h1>
+<p>
+Explore the beauty of our universe.<br>
+Discover galaxies, nebulae, stars and distant worlds.
+</p>
+</section>
+
+<h2 class="section-title">Deep Space Collection</h2>
+
+<section class="gallery" id="gallery"></section>
+
+<div class="viewer" id="viewer" onclick="closeViewer()">
+<span class="close">&times;</span>
+<img id="viewerImage" alt="Full size space image">
+</div>
+
+<footer>
+© 2026 THE UNIVERSE | Cosmic Gallery
+</footer>
+
+<script>
+const images=[
+{
+title:"Pillars of Creation",
+image:"https://images-assets.nasa.gov/image/PIA17659/PIA17659~orig.jpg",
+description:"Towering columns of cosmic gas and dust where new stars form.",
+tag:"Nebula"
+},
+{
+title:"Andromeda Galaxy",
+image:"https://images-assets.nasa.gov/image/PIA04921/PIA04921~orig.jpg",
+description:"A magnificent spiral galaxy and one of the Milky Way's nearest large galactic neighbours.",
+tag:"Galaxy"
+},
+{
+title:"Crab Nebula",
+image:"https://images-assets.nasa.gov/image/PIA17563/PIA17563~orig.jpg",
+description:"The expanding remains of a star that exploded as a supernova.",
+tag:"Supernova Remnant"
+},
+{
+title:"Eagle Nebula",
+image:"https://images-assets.nasa.gov/image/PIA03389/PIA03389~orig.jpg",
+description:"A spectacular region of gas and dust where stars are born.",
+tag:"Nebula"
+},
+{
+title:"Sombrero Galaxy",
+image:"https://images-assets.nasa.gov/image/PIA04220/PIA04220~orig.jpg",
+description:"A striking galaxy with a bright central region and a dark dust lane.",
+tag:"Galaxy"
+},
+{
+title:"Saturn",
+image:"https://images-assets.nasa.gov/image/PIA01364/PIA01364~orig.jpg",
+description:"A gas giant famous for its beautiful and extensive ring system.",
+tag:"Planet"
+},
+{
+title:"Jupiter",
+image:"https://images-assets.nasa.gov/image/PIA22946/PIA22946~orig.jpg",
+description:"The largest planet in our solar system, with enormous storms.",
+tag:"Planet"
+},
+{
+title:"Carina Nebula",
+image:"https://images-assets.nasa.gov/image/PIA17555/PIA17555~orig.jpg",
+description:"A vast star-forming region filled with colourful cosmic clouds.",
+tag:"Nebula"
+},
+{
+title:"Helix Nebula",
+image:"https://images-assets.nasa.gov/image/PIA00127/PIA00127~orig.jpg",
+description:"A planetary nebula formed during the final stages of a star's life.",
+tag:"Nebula"
+}
+];
+
+const gallery=document.getElementById("gallery");
+
+images.forEach(item=>{
+ const card=document.createElement("div");
+ card.className="card";
+
+ card.innerHTML=`
+ <img src="${item.image}"
+ alt="${item.title}"
+ loading="lazy"
+ onclick="openViewer(this.src)"
+ onerror="this.alt='Image unavailable'">
+
+ <div class="content">
+ <h2>${item.title}</h2>
+ <p>${item.description}</p>
+ <span class="tag">${item.tag}</span>
+ </div>
+ `;
+
+ gallery.appendChild(card);
+});
+
+function openViewer(src){
+ document.getElementById("viewerImage").src=src;
+ document.getElementById("viewer").style.display="flex";
+}
+
+function closeViewer(){
+ document.getElementById("viewer").style.display="none";
+}
+
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape") closeViewer();
+});
+</script>
+<script>
+function toggleMenu() {
+  const navLinks = document.getElementById("navLinks");
+  const menuBtn = document.getElementById("menuBtn");
+
+  navLinks.classList.toggle("active");
+
+  const isOpen = navLinks.classList.contains("active");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+}
+</script>
+</body>
+</html>
+```

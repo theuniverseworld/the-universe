@@ -1,0 +1,444 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>THE UNIVERSE | Explore Beyond Imagination</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+    background:#030611;
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(#65aaff 1px,transparent 1px);
+    background-size:65px 65px,110px 110px;
+    background-position:0 0,35px 45px;
+    animation:starsMove 70s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes starsMove{
+    to{background-position:0 800px,35px 845px;}
+}
+
+/* NAVIGATION */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(4,9,23,.95);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid #1b3152;
+}
+
+.navbar{
+    max-width:1400px;
+    margin:auto;
+    min-height:75px;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#65ceff;
+    font-size:23px;
+    font-weight:bold;
+    letter-spacing:3px;
+    text-decoration:none;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.nav-links a{
+    color:#d0def1;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#62ceff;
+}
+
+.menu-btn{
+    display:none;
+    background:none;
+    border:1px solid #3b9cdb;
+    color:white;
+    font-size:25px;
+    padding:5px 12px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    min-height:85vh;
+    padding:70px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+    radial-gradient(ellipse at center,
+    rgba(28,92,164,.25),transparent 65%);
+}
+
+.eyebrow{
+    color:#78caff;
+    letter-spacing:5px;
+    font-size:12px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:clamp(45px,9vw,100px);
+    letter-spacing:7px;
+    background:linear-gradient(90deg,#fff,#58caff,#a28bff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:650px;
+    color:#b6c8e3;
+    line-height:1.9;
+    font-size:17px;
+    margin:25px 0 35px;
+}
+
+.hero-btn{
+    display:inline-block;
+    padding:15px 32px;
+    border-radius:30px;
+    background:linear-gradient(90deg,#075c9d,#513eaa);
+    border:1px solid #63caff;
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 25px #238bdf;
+}
+
+/* SECTIONS */
+
+.section{
+    max-width:1400px;
+    margin:auto;
+    padding:75px 6%;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.section-heading h2{
+    font-size:35px;
+    color:#69caff;
+    margin-bottom:15px;
+}
+
+.section-heading p{
+    color:#9fb2d0;
+    line-height:1.7;
+}
+
+.explore-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:25px;
+}
+
+.explore-card{
+    background:linear-gradient(145deg,#111e39,#080d1d);
+    border:1px solid #243d61;
+    border-radius:16px;
+    padding:30px 23px;
+    transition:.3s;
+}
+
+.explore-card:hover{
+    transform:translateY(-8px);
+    border-color:#5bcaff;
+    box-shadow:0 0 25px rgba(35,139,223,.2);
+}
+
+.card-icon{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.explore-card h3{
+    color:#75ceff;
+    margin-bottom:13px;
+    font-size:21px;
+}
+
+.explore-card p{
+    color:#b0bfd6;
+    font-size:14px;
+    line-height:1.8;
+    min-height:75px;
+}
+
+.explore-card a{
+    display:inline-block;
+    margin-top:20px;
+    color:#75ceff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.explore-card a:hover{
+    color:white;
+}
+
+/* FEATURE */
+
+.feature{
+    margin:20px 6% 75px;
+    padding:50px 25px;
+    text-align:center;
+    border:1px solid #27466e;
+    border-radius:20px;
+    background:linear-gradient(120deg,#102747,#10132e);
+}
+
+.feature h2{
+    color:#73ceff;
+    font-size:30px;
+    margin-bottom:18px;
+}
+
+.feature p{
+    max-width:700px;
+    margin:auto;
+    color:#c0d0e7;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    padding:35px 20px;
+    text-align:center;
+    border-top:1px solid #203858;
+    color:#91a5c2;
+}
+
+footer .footer-logo{
+    color:#67caff;
+    font-weight:bold;
+    letter-spacing:3px;
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+footer p{
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    .navbar{
+        flex-wrap:wrap;
+    }
+
+    .nav-links{
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        width:100%;
+        gap:0;
+        padding-top:12px;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links a{
+        padding:14px 5px;
+        border-top:1px solid #1b3152;
+    }
+
+    .hero{
+        min-height:75vh;
+    }
+
+    .hero h1{
+        letter-spacing:3px;
+    }
+
+    .section{
+        padding:55px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<header>
+<nav class="navbar">
+
+<a class="logo" href="index.html">THE UNIVERSE</a>
+
+<button class="menu-btn" id="menuBtn"
+aria-label="Open navigation"
+aria-expanded="false"
+onclick="toggleMenu()">☰</button>
+
+<div class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="solar-system.html">Solar System</a>
+<a href="planet-explorer.html">Planets</a>
+<a href="missions.html">Missions</a>
+<a href="apod.html">Gallery</a>
+</div>
+
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="eyebrow">A JOURNEY BEYOND EARTH</div>
+
+<h1>THE UNIVERSE</h1>
+
+<p>
+Explore the mysteries of space, discover distant planets,
+travel through galaxies and experience the wonders
+of our magnificent universe.
+</p>
+
+<a href="solar-system.html" class="hero-btn">
+START EXPLORING →
+</a>
+
+</section>
+
+<section class="section" id="explore">
+
+<div class="section-heading">
+<h2>EXPLORE THE UNKNOWN</h2>
+<p>Choose your destination and begin your cosmic journey.</p>
+</div>
+
+<div class="explore-grid">
+
+<div class="explore-card">
+<div class="card-icon">☀️</div>
+<h3>Solar System</h3>
+<p>Travel through the Sun and all eight planets in our cosmic neighbourhood.</p>
+<a href="solar-system.html">Explore Solar System →</a>
+</div>
+
+<div class="explore-card">
+<div class="card-icon">🪐</div>
+<h3>Planet Explorer</h3>
+<p>Discover planetary facts, temperatures, sizes and fascinating secrets.</p>
+<a href="planet-explorer.html">Explore Planets →</a>
+</div>
+
+<div class="explore-card">
+<div class="card-icon">🚀</div>
+<h3>Space Missions</h3>
+<p>Discover humanity's greatest missions and spacecraft exploring space.</p>
+<a href="missions.html">Explore Missions →</a>
+</div>
+
+<div class="explore-card">
+<div class="card-icon">🌌</div>
+<h3>Cosmic Gallery</h3>
+<p>Experience beautiful photographs of galaxies, nebulae and distant worlds.</p>
+<a href="apod.html">Explore Gallery →</a>
+</div>
+
+</div>
+</section>
+
+<section class="feature">
+<h2>THE UNIVERSE IS WAITING</h2>
+<p>
+From our solar system to the distant galaxies,
+there is always something new to discover.
+Look beyond the stars and explore the unknown.
+</p>
+</section>
+
+<footer>
+<div class="footer-logo">THE UNIVERSE</div>
+<p>Explore Beyond Imagination</p>
+<p>© 2026 THE UNIVERSE | All Rights Reserved</p>
+</footer>
+
+<script>
+function toggleMenu(){
+    const menu=document.getElementById("navLinks");
+    const button=document.getElementById("menuBtn");
+
+    menu.classList.toggle("active");
+
+    button.setAttribute(
+        "aria-expanded",
+        menu.classList.contains("active")
+    );
+
+    button.textContent=
+        menu.classList.contains("active")?"✕":"☰";
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+    link.addEventListener("click",()=>{
+        document.getElementById("navLinks").classList.remove("active");
+        document.getElementById("menuBtn").textContent="☰";
+        document.getElementById("menuBtn").setAttribute("aria-expanded","false");
+    });
+});
+</script>
+
+</body>
+</html>
+```

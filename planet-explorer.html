@@ -1,0 +1,358 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planet Explorer | THE UNIVERSE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#030611;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ padding:22px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#080e20;
+ border-bottom:1px solid #23385c;
+}
+
+.logo{
+ color:#64cfff;
+ font-size:23px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+
+header a{
+ color:#a9d9ff;
+ text-decoration:none;
+}
+
+.hero{
+ text-align:center;
+ padding:65px 20px 35px;
+ background:radial-gradient(ellipse,#142b51,transparent 70%);
+}
+
+.hero h1{
+ font-size:clamp(35px,7vw,65px);
+ color:#70cfff;
+ margin-bottom:15px;
+}
+
+.hero p{color:#b2c5e0;line-height:1.7}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:25px;
+ padding:35px 7%;
+}
+
+.card{
+ background:#0b1428;
+ border:1px solid #1e3558;
+ border-radius:17px;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-8px);
+ border-color:#56caff;
+ box-shadow:0 0 25px #123e68;
+}
+
+.planet-image{
+ height:190px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:radial-gradient(circle,#152b4d,#070c19);
+}
+
+.planet-image img{
+ width:155px;
+ height:155px;
+ object-fit:contain;
+ filter:drop-shadow(0 0 18px #477eaa);
+}
+
+.card-content{padding:20px}
+
+.card h2{
+ color:#73ceff;
+ margin-bottom:12px;
+}
+
+.card p{
+ color:#b0bfd6;
+ line-height:1.6;
+ font-size:14px;
+}
+
+button{
+ margin-top:16px;
+ padding:10px 18px;
+ border:1px solid #4dbdff;
+ background:#102c4b;
+ color:white;
+ border-radius:20px;
+ cursor:pointer;
+}
+
+button:hover{background:#1766a1}
+
+.details{
+ display:none;
+ margin-top:15px;
+ padding:12px;
+ border-radius:10px;
+ background:#111f39;
+ color:#c8d9ed;
+ line-height:1.7;
+ font-size:13px;
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#8799b5;
+ border-top:1px solid #1e3558;
+}.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: rgba(5, 10, 30, 0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.navbar .logo {
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #55d6ff;
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <a class="logo" href="index.html">THE UNIVERSE</a>
+
+    <button class="menu-btn" id="menuBtn"
+      onclick="toggleMenu()" aria-expanded="false">
+      ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="solar-system.html">Solar System</a>
+      <a href="planet-explorer.html">Planets</a>
+      <a href="missions.html">Missions</a>
+      <a href="apod.html">Gallery</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+<h1>PLANET EXPLORER</h1>
+<p>Discover the eight planets of our solar system.<br>
+Explore their atmosphere, size and fascinating secrets.</p>
+</section>
+
+<section class="grid" id="planetGrid"></section>
+
+<footer>
+© 2026 THE UNIVERSE | Planet Explorer
+</footer>
+
+<script>
+const planets=[
+{
+name:"Mercury",
+image:"https://images-assets.nasa.gov/image/PIA15162/PIA15162~orig.jpg",
+type:"Terrestrial Planet",
+description:"The smallest planet and closest to the Sun.",
+diameter:"4,879 km",
+temperature:"167°C average",
+distance:"57.9 million km",
+fact:"A year on Mercury lasts just 88 Earth days."
+},
+{
+name:"Venus",
+image:"https://images-assets.nasa.gov/image/PIA00271/PIA00271~orig.jpg",
+type:"Terrestrial Planet",
+description:"The hottest planet in our solar system.",
+diameter:"12,104 km",
+temperature:"465°C average",
+distance:"108.2 million km",
+fact:"Venus rotates in the opposite direction to most planets."
+},
+{
+name:"Earth",
+image:"https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg",
+type:"Terrestrial Planet",
+description:"Our beautiful home planet.",
+diameter:"12,756 km",
+temperature:"15°C average",
+distance:"149.6 million km",
+fact:"Earth is the only known planet with life."
+},
+{
+name:"Mars",
+image:"https://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg",
+type:"Terrestrial Planet",
+description:"The Red Planet, with a dusty rocky surface.",
+diameter:"6,792 km",
+temperature:"-65°C average",
+distance:"227.9 million km",
+fact:"Mars has the largest volcano in the solar system."
+},
+{
+name:"Jupiter",
+image:"https://images-assets.nasa.gov/image/PIA22946/PIA22946~orig.jpg",
+type:"Gas Giant",
+description:"The largest planet in the solar system.",
+diameter:"142,984 km",
+temperature:"-110°C average",
+distance:"778.6 million km",
+fact:"Its Great Red Spot is a gigantic storm."
+},
+{
+name:"Saturn",
+image:"https://images-assets.nasa.gov/image/PIA01364/PIA01364~orig.jpg",
+type:"Gas Giant",
+description:"A giant planet famous for its beautiful rings.",
+diameter:"120,536 km",
+temperature:"-140°C average",
+distance:"1.43 billion km",
+fact:"Saturn's average density is lower than water."
+},
+{
+name:"Uranus",
+image:"https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg",
+type:"Ice Giant",
+description:"A cold ice giant that rotates on its side.",
+diameter:"51,118 km",
+temperature:"-195°C average",
+distance:"2.87 billion km",
+fact:"Its axial tilt is approximately 98 degrees."
+},
+{
+name:"Neptune",
+image:"https://images-assets.nasa.gov/image/PIA01492/PIA01492~orig.jpg",
+type:"Ice Giant",
+description:"A distant blue world with powerful winds.",
+diameter:"49,528 km",
+temperature:"-200°C average",
+distance:"4.50 billion km",
+fact:"Neptune has extremely fast atmospheric winds."
+}
+];
+
+const grid=document.getElementById("planetGrid");
+
+planets.forEach((planet,index)=>{
+ const card=document.createElement("div");
+ card.className="card";
+
+ card.innerHTML=`
+ <div class="planet-image">
+ <img src="${planet.image}" alt="${planet.name}"
+ onerror="this.style.display='none'">
+ </div>
+ <div class="card-content">
+ <h2>${planet.name}</h2>
+ <p>${planet.type}</p>
+ <p>${planet.description}</p>
+ <button onclick="showDetails(${index})">Explore Planet →</button>
+ <div class="details" id="details${index}">
+ <b>Diameter:</b> ${planet.diameter}<br>
+ <b>Temperature:</b> ${planet.temperature}<br>
+ <b>Distance from Sun:</b> ${planet.distance}<br><br>
+ <b>Did you know?</b><br>${planet.fact}
+ </div>
+ </div>
+ `;
+ grid.appendChild(card);
+});
+
+function showDetails(index){
+ const detail=document.getElementById("details"+index);
+ detail.style.display=
+ detail.style.display==="block"?"none":"block";
+}
+</script>
+<script>
+function toggleMenu() {
+  const navLinks = document.getElementById("navLinks");
+  const menuBtn = document.getElementById("menuBtn");
+
+  navLinks.classList.toggle("active");
+
+  const isOpen = navLinks.classList.contains("active");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+}
+</script>
+</body>
+</html>
+```
