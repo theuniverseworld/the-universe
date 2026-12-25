@@ -4,174 +4,696 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#030611">
 <title>Planet Explorer | THE UNIVERSE</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 
-body{
- background:#030611;
- color:white;
- font-family:Arial,sans-serif;
+:root {
+  --bg: #030611;
+  --panel: rgba(13, 24, 48, .82);
+  --cyan: #55dcff;
+  --purple: #a78bfa;
+  --white: #f5f8ff;
+  --muted: #a8b6d2;
 }
 
-header{
- padding:22px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:#080e20;
- border-bottom:1px solid #23385c;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.logo{
- color:#64cfff;
- font-size:23px;
- font-weight:bold;
- letter-spacing:3px;
+html {
+  scroll-behavior: smooth;
 }
 
-header a{
- color:#a9d9ff;
- text-decoration:none;
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(42, 67, 150, .22), transparent 40%),
+    radial-gradient(ellipse at 80% 45%, rgba(91, 36, 140, .16), transparent 40%),
+    var(--bg);
+  overflow-x: hidden;
 }
 
-.hero{
- text-align:center;
- padding:65px 20px 35px;
- background:radial-gradient(ellipse,#142b51,transparent 70%);
+button {
+  font-family: inherit;
+  cursor: pointer;
 }
 
-.hero h1{
- font-size:clamp(35px,7vw,65px);
- color:#70cfff;
- margin-bottom:15px;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.hero p{color:#b2c5e0;line-height:1.7}
+/* STAR BACKGROUND */
 
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:25px;
- padding:35px 7%;
+.stars, .stars2, .stars3 {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
 }
 
-.card{
- background:#0b1428;
- border:1px solid #1e3558;
- border-radius:17px;
- overflow:hidden;
- transition:.3s;
+.stars {
+  background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent);
+  background-size: 110px 110px;
+  opacity: .5;
+  animation: starMove 70s linear infinite;
 }
 
-.card:hover{
- transform:translateY(-8px);
- border-color:#56caff;
- box-shadow:0 0 25px #123e68;
+.stars2 {
+  background-image: radial-gradient(1px 1px at 40px 60px, #8bdfff, transparent);
+  background-size: 170px 170px;
+  opacity: .55;
+  animation: starMove 100s linear infinite reverse;
 }
 
-.planet-image{
- height:190px;
- display:flex;
- justify-content:center;
- align-items:center;
- background:radial-gradient(circle,#152b4d,#070c19);
+.stars3 {
+  background-image: radial-gradient(2px 2px at 80px 90px, #b8a4ff, transparent);
+  background-size: 240px 240px;
+  opacity: .35;
 }
 
-.planet-image img{
- width:155px;
- height:155px;
- object-fit:contain;
- filter:drop-shadow(0 0 18px #477eaa);
+@keyframes starMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-300px); }
 }
 
-.card-content{padding:20px}
+/* NAVIGATION */
 
-.card h2{
- color:#73ceff;
- margin-bottom:12px;
-}
-
-.card p{
- color:#b0bfd6;
- line-height:1.6;
- font-size:14px;
-}
-
-button{
- margin-top:16px;
- padding:10px 18px;
- border:1px solid #4dbdff;
- background:#102c4b;
- color:white;
- border-radius:20px;
- cursor:pointer;
-}
-
-button:hover{background:#1766a1}
-
-.details{
- display:none;
- margin-top:15px;
- padding:12px;
- border-radius:10px;
- background:#111f39;
- color:#c8d9ed;
- line-height:1.7;
- font-size:13px;
-}
-
-footer{
- text-align:center;
- padding:25px;
- color:#8799b5;
- border-top:1px solid #1e3558;
-}.navbar {
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 72px;
+  padding: 15px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 6%;
-  background: rgba(5, 10, 30, 0.95);
-  border-bottom: 1px solid rgba(255,255,255,0.15);
+  background: rgba(3, 6, 17, .88);
+  border-bottom: 1px solid rgba(85, 220, 255, .18);
+  backdrop-filter: blur(16px);
 }
 
-.navbar .logo {
-  color: #fff;
-  font-size: 22px;
-  font-weight: bold;
-  text-decoration: none;
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 19px;
   letter-spacing: 2px;
+  color: var(--cyan);
+  text-shadow: 0 0 16px rgba(85, 220, 255, .4);
 }
 
 .nav-links {
   display: flex;
-  gap: 25px;
+  gap: 27px;
+  align-items: center;
 }
 
 .nav-links a {
-  color: #fff;
-  text-decoration: none;
-  font-size: 15px;
-  transition: color 0.3s;
+  color: #c4cde0;
+  font-size: 13px;
+  transition: .3s;
 }
 
-.nav-links a:hover {
-  color: #55d6ff;
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--cyan);
 }
 
 .menu-btn {
   display: none;
-  background: transparent;
   color: white;
+  background: transparent;
   border: 0;
-  font-size: 28px;
-  cursor: pointer;
+  font-size: 27px;
 }
 
-@media (max-width: 768px) {
+/* HERO */
+
+.hero {
+  min-height: 440px;
+  padding: 100px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-orbit {
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(85, 220, 255, .12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 70px rgba(85, 220, 255, .06),
+    inset 0 0 70px rgba(85, 220, 255, .04);
+  pointer-events: none;
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(167, 139, 250, .13);
+  border-radius: 50%;
+  inset: 35px;
+}
+
+.hero-orbit::after {
+  inset: 75px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(36px, 7vw, 75px);
+  letter-spacing: 4px;
+  line-height: 1.2;
+  text-shadow: 0 0 35px rgba(85, 220, 255, .25);
+}
+
+.hero h1 span {
+  color: var(--cyan);
+}
+
+.hero p {
+  max-width: 650px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 22px auto 30px;
+  font-size: 15px;
+}
+
+.primary-btn {
+  display: inline-block;
+  border: 1px solid var(--cyan);
+  background: linear-gradient(110deg, #087da5, #5940b7);
+  color: white;
+  padding: 14px 27px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 0 25px rgba(85, 220, 255, .2);
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 35px rgba(85, 220, 255, .4);
+}
+
+/* SECTION */
+
+.section {
+  width: min(1150px, 90%);
+  margin: auto;
+  padding: 65px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading .small {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(25px, 4vw, 38px);
+  margin-bottom: 13px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* PLANET GRID */
+
+.planet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.planet-card {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 25px 17px 22px;
+  min-height: 280px;
+  background: linear-gradient(145deg, rgba(19, 35, 66, .9), rgba(7, 13, 29, .9));
+  border: 1px solid rgba(132, 165, 225, .17);
+  border-radius: 19px;
+  transition: .35s;
+}
+
+.planet-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(85, 220, 255, .65);
+  box-shadow: 0 12px 40px rgba(25, 127, 190, .13);
+}
+
+.planet-visual {
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 17px;
+}
+
+.planet {
+  width: var(--size, 85px);
+  height: var(--size, 85px);
+  border-radius: 50%;
+  position: relative;
+  background: var(--planet);
+  box-shadow:
+    inset -15px -12px 24px rgba(0,0,0,.55),
+    inset 8px 7px 16px rgba(255,255,255,.24),
+    0 0 27px var(--glow);
+  animation: floatPlanet 5s ease-in-out infinite;
+}
+
+.planet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    15deg,
+    transparent 0 9px,
+    rgba(255,255,255,.08) 10px 12px,
+    transparent 13px 20px
+  );
+  opacity: .65;
+}
+
+.planet.saturn::before {
+  content: "";
+  position: absolute;
+  width: 145%;
+  height: 35%;
+  border: 7px solid rgba(224, 198, 153, .8);
+  border-left-color: rgba(224, 198, 153, .35);
+  border-right-color: rgba(224, 198, 153, .35);
+  border-radius: 50%;
+  top: 33%;
+  left: -22%;
+  transform: rotate(-20deg);
+}
+
+.planet.uranus::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 30%;
+  border: 3px solid rgba(155, 238, 255, .5);
+  border-radius: 50%;
+  top: 34%;
+  left: -25%;
+  transform: rotate(65deg);
+}
+
+@keyframes floatPlanet {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.planet-card h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.planet-type {
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.planet-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 40px;
+}
+
+.detail-btn {
+  margin-top: 16px;
+  padding: 9px 17px;
+  border: 1px solid rgba(85, 220, 255, .55);
+  border-radius: 20px;
+  background: rgba(85, 220, 255, .08);
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+.detail-btn:hover {
+  background: var(--cyan);
+  color: #03101b;
+}
+
+.planet-details {
+  display: none;
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(85, 220, 255, .2);
+  text-align: left;
+  color: #cbd6eb;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.planet-details.show {
+  display: block;
+}
+
+/* FUN FACT STRIP */
+
+.fact-strip {
+  margin-top: 35px;
+  border: 1px solid rgba(85, 220, 255, .2);
+  background: rgba(13, 30, 55, .7);
+  border-radius: 15px;
+  padding: 23px;
+  text-align: center;
+}
+
+.fact-strip h3 {
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.fact-strip p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* QUIZ */
+
+.quiz-section {
+  width: min(850px, 90%);
+  margin: 30px auto 100px;
+  position: relative;
+}
+
+.quiz-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid rgba(85, 220, 255, .3);
+  background:
+    radial-gradient(circle at 90% 5%, rgba(106, 75, 190, .22), transparent 35%),
+    linear-gradient(145deg, rgba(15, 29, 58, .98), rgba(5, 11, 27, .98));
+  padding: 38px;
+  box-shadow: 0 20px 70px rgba(0,0,0,.3);
+}
+
+.quiz-shell::before {
+  content: "✦";
+  position: absolute;
+  top: 15px;
+  right: 28px;
+  font-size: 50px;
+  color: rgba(85, 220, 255, .15);
+}
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.quiz-label {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.quiz-points {
+  color: #ffe38a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.quiz-progress-track {
+  height: 8px;
+  width: 100%;
+  border-radius: 20px;
+  background: rgba(255,255,255,.1);
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.quiz-progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #39d8ff, #a78bfa);
+  border-radius: 20px;
+  transition: width .4s;
+  box-shadow: 0 0 15px rgba(85, 220, 255, .5);
+}
+
+.quiz-question {
+  font-size: clamp(19px, 3vw, 25px);
+  line-height: 1.5;
+  font-weight: 800;
+  margin-bottom: 25px;
+  min-height: 65px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border: 1px solid rgba(160, 185, 230, .2);
+  border-radius: 12px;
+  background: rgba(255,255,255,.045);
+  color: #e8efff;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: rgba(85, 220, 255, .1);
+  transform: translateY(-2px);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.quiz-option.correct {
+  border-color: #35e69a;
+  background: rgba(53, 230, 154, .15);
+  color: #70ffc0;
+}
+
+.quiz-option.wrong {
+  border-color: #ff637d;
+  background: rgba(255, 99, 125, .15);
+  color: #ff9aaa;
+}
+
+.quiz-feedback {
+  display: none;
+  margin-top: 22px;
+  padding: 17px;
+  background: rgba(85, 220, 255, .07);
+  border: 1px solid rgba(85, 220, 255, .2);
+  border-radius: 12px;
+  color: #d6e9ff;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.quiz-feedback strong {
+  display: block;
+  color: var(--cyan);
+  margin-bottom: 5px;
+}
+
+.quiz-next {
+  display: none;
+  margin-top: 23px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(100deg, #087da5, #7152c8);
+  color: white;
+  padding: 14px 26px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: 0 0 20px rgba(85, 220, 255, .2);
+}
+
+.quiz-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(85, 220, 255, .4);
+}
+
+/* RESULT */
+
+.quiz-result {
+  display: none;
+  text-align: center;
+  padding: 20px 0 5px;
+  position: relative;
+  z-index: 2;
+}
+
+.quiz-trophy {
+  font-size: 75px;
+  margin-bottom: 15px;
+  animation: trophyPop .7s ease;
+}
+
+@keyframes trophyPop {
+  0% { transform: scale(.3) rotate(-20deg); opacity: 0; }
+  70% { transform: scale(1.2) rotate(8deg); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.quiz-final-score {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  color: var(--cyan);
+  margin: 15px 0;
+  text-shadow: 0 0 25px rgba(85, 220, 255, .35);
+}
+
+.quiz-message {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(22px, 4vw, 32px);
+  margin-bottom: 13px;
+}
+
+.quiz-achievement {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 500px;
+  margin: auto;
+}
+
+.quiz-restart {
+  margin-top: 27px;
+  padding: 14px 27px;
+  border: 1px solid var(--cyan);
+  border-radius: 30px;
+  background: linear-gradient(100deg, #087da5, #7152c8);
+  color: white;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.quiz-restart:hover {
+  box-shadow: 0 0 25px rgba(85, 220, 255, .4);
+}
+
+/* CONFETTI */
+
+.quiz-celebration {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.quiz-confetti {
+  position: absolute;
+  top: -35px;
+  font-size: 23px;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(750px) rotate(650deg);
+    opacity: 0;
+  }
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid rgba(85, 220, 255, .15);
+  text-align: center;
+  padding: 35px 15px;
+  color: #8494b1;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong {
+  color: var(--cyan);
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .planet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
   .navbar {
-    flex-wrap: wrap;
+    padding: 15px 5%;
   }
 
   .menu-btn {
@@ -180,13 +702,61 @@ footer{
 
   .nav-links {
     display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    padding: 20px;
     flex-direction: column;
-    width: 100%;
-    padding-top: 20px;
+    gap: 22px;
+    background: rgba(3, 6, 17, .98);
+    border-bottom: 1px solid rgba(85, 220, 255, .2);
   }
 
-  .nav-links.active {
+  .nav-links.open {
     display: flex;
+  }
+
+  .hero {
+    min-height: 390px;
+    padding: 75px 20px;
+  }
+
+  .hero-orbit {
+    width: 300px;
+    height: 300px;
+  }
+
+  .section {
+    width: 92%;
+    padding: 48px 0;
+  }
+
+  .planet-grid {
+    gap: 12px;
+  }
+
+  .planet-card {
+    padding: 20px 11px;
+  }
+
+  .quiz-shell {
+    padding: 23px 17px;
+  }
+
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 360px) {
+  .planet-grid {
+    grid-template-columns: 1fr;
   }
 }
 </style>
@@ -194,165 +764,594 @@ footer{
 
 <body>
 
-<header>
-  <nav class="navbar">
-    <a class="logo" href="index.html">THE UNIVERSE</a>
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
 
-    <button class="menu-btn" id="menuBtn"
-      onclick="toggleMenu()" aria-expanded="false">
-      ☰
-    </button>
+<!-- NAVIGATION -->
 
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="solar-system.html">Solar System</a>
-      <a href="planet-explorer.html">Planets</a>
-      <a href="missions.html">Missions</a>
-      <a href="apod.html">Gallery</a>
-    </div>
+<header class="navbar">
+  <a href="index.html" class="logo">THE UNIVERSE</a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="solar-system.html">Solar System</a>
+    <a href="planet-explorer.html" class="active">Planets</a>
+    <a href="missions.html">Missions</a>
+    <a href="apod.html">Gallery</a>
   </nav>
 </header>
 
+<!-- HERO -->
+
 <section class="hero">
-<h1>PLANET EXPLORER</h1>
-<p>Discover the eight planets of our solar system.<br>
-Explore their atmosphere, size and fascinating secrets.</p>
+  <div class="hero-orbit"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">DISCOVER • EXPLORE • LEARN</div>
+
+    <h1>PLANET <span>EXPLORER</span></h1>
+
+    <p>
+      Journey across our Solar System and discover the incredible worlds
+      orbiting our Sun. Explore their secrets, learn amazing facts and
+      test your space knowledge!
+    </p>
+
+    <a href="#planets" class="primary-btn">EXPLORE THE PLANETS ↓</a>
+  </div>
 </section>
 
-<section class="grid" id="planetGrid"></section>
+<!-- PLANETS -->
+
+<section class="section" id="planets">
+
+  <div class="section-heading">
+    <div class="small">OUR COSMIC NEIGHBOURS</div>
+    <h2>Meet The Eight Planets</h2>
+    <p>Choose a planet to discover its fascinating secrets.</p>
+  </div>
+
+  <div class="planet-grid" id="planetGrid"></div>
+
+  <div class="fact-strip">
+    <h3>✨ DID YOU KNOW?</h3>
+    <p>
+      Our Solar System has eight recognised planets. They all orbit the Sun,
+      but each world has its own unique atmosphere, temperature and features.
+    </p>
+  </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="quiz-section" id="spaceQuiz">
+
+  <div class="section-heading">
+    <div class="small">TEST YOUR COSMIC KNOWLEDGE</div>
+    <h2>🚀 Space Quiz Challenge</h2>
+    <p>Answer 10 questions, collect points and become a Galaxy Master!</p>
+  </div>
+
+  <div class="quiz-shell">
+
+    <div class="quiz-celebration" id="quizCelebration"></div>
+
+    <!-- GAME SCREEN -->
+
+    <div id="quizGame">
+
+      <div class="quiz-top">
+        <div class="quiz-label" id="quizNumber">
+          QUESTION 1 / 10
+        </div>
+
+        <div class="quiz-points" id="quizPoints">
+          ⭐ 0 POINTS
+        </div>
+      </div>
+
+      <div class="quiz-progress-track">
+        <div class="quiz-progress" id="quizProgress"></div>
+      </div>
+
+      <h3 class="quiz-question" id="quizQuestion"></h3>
+
+      <div class="quiz-options" id="quizOptions"></div>
+
+      <div class="quiz-feedback" id="quizFeedback"></div>
+
+      <button class="quiz-next" id="quizNext" onclick="nextQuizQuestion()">
+        NEXT QUESTION →
+      </button>
+
+    </div>
+
+    <!-- RESULT SCREEN -->
+
+    <div class="quiz-result" id="quizResult">
+
+      <div class="quiz-trophy" id="quizTrophy">🏆</div>
+
+      <div class="quiz-label">MISSION COMPLETED</div>
+
+      <div class="quiz-final-score" id="quizFinalScore">
+        0 / 10
+      </div>
+
+      <h2 class="quiz-message" id="quizMessage">
+        SPACE EXPLORER!
+      </h2>
+
+      <p class="quiz-achievement" id="quizAchievement"></p>
+
+      <button class="quiz-restart" onclick="restartSpaceQuiz()">
+        🔄 PLAY AGAIN
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
 
 <footer>
-© 2026 THE UNIVERSE | Planet Explorer
+  <strong>THE UNIVERSE</strong>
+  <p>Explore Beyond Imagination ✨</p>
+  <p>Discover the wonders of our Solar System.</p>
 </footer>
 
 <script>
-const planets=[
-{
-name:"Mercury",
-image:"https://images-assets.nasa.gov/image/PIA15162/PIA15162~orig.jpg",
-type:"Terrestrial Planet",
-description:"The smallest planet and closest to the Sun.",
-diameter:"4,879 km",
-temperature:"167°C average",
-distance:"57.9 million km",
-fact:"A year on Mercury lasts just 88 Earth days."
-},
-{
-name:"Venus",
-image:"https://images-assets.nasa.gov/image/PIA00271/PIA00271~orig.jpg",
-type:"Terrestrial Planet",
-description:"The hottest planet in our solar system.",
-diameter:"12,104 km",
-temperature:"465°C average",
-distance:"108.2 million km",
-fact:"Venus rotates in the opposite direction to most planets."
-},
-{
-name:"Earth",
-image:"https://images-assets.nasa.gov/image/PIA18033/PIA18033~orig.jpg",
-type:"Terrestrial Planet",
-description:"Our beautiful home planet.",
-diameter:"12,756 km",
-temperature:"15°C average",
-distance:"149.6 million km",
-fact:"Earth is the only known planet with life."
-},
-{
-name:"Mars",
-image:"https://images-assets.nasa.gov/image/PIA04591/PIA04591~orig.jpg",
-type:"Terrestrial Planet",
-description:"The Red Planet, with a dusty rocky surface.",
-diameter:"6,792 km",
-temperature:"-65°C average",
-distance:"227.9 million km",
-fact:"Mars has the largest volcano in the solar system."
-},
-{
-name:"Jupiter",
-image:"https://images-assets.nasa.gov/image/PIA22946/PIA22946~orig.jpg",
-type:"Gas Giant",
-description:"The largest planet in the solar system.",
-diameter:"142,984 km",
-temperature:"-110°C average",
-distance:"778.6 million km",
-fact:"Its Great Red Spot is a gigantic storm."
-},
-{
-name:"Saturn",
-image:"https://images-assets.nasa.gov/image/PIA01364/PIA01364~orig.jpg",
-type:"Gas Giant",
-description:"A giant planet famous for its beautiful rings.",
-diameter:"120,536 km",
-temperature:"-140°C average",
-distance:"1.43 billion km",
-fact:"Saturn's average density is lower than water."
-},
-{
-name:"Uranus",
-image:"https://images-assets.nasa.gov/image/PIA18182/PIA18182~orig.jpg",
-type:"Ice Giant",
-description:"A cold ice giant that rotates on its side.",
-diameter:"51,118 km",
-temperature:"-195°C average",
-distance:"2.87 billion km",
-fact:"Its axial tilt is approximately 98 degrees."
-},
-{
-name:"Neptune",
-image:"https://images-assets.nasa.gov/image/PIA01492/PIA01492~orig.jpg",
-type:"Ice Giant",
-description:"A distant blue world with powerful winds.",
-diameter:"49,528 km",
-temperature:"-200°C average",
-distance:"4.50 billion km",
-fact:"Neptune has extremely fast atmospheric winds."
-}
-];
+/* MOBILE MENU */
 
-const grid=document.getElementById("planetGrid");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-planets.forEach((planet,index)=>{
- const card=document.createElement("div");
- card.className="card";
-
- card.innerHTML=`
- <div class="planet-image">
- <img src="${planet.image}" alt="${planet.name}"
- onerror="this.style.display='none'">
- </div>
- <div class="card-content">
- <h2>${planet.name}</h2>
- <p>${planet.type}</p>
- <p>${planet.description}</p>
- <button onclick="showDetails(${index})">Explore Planet →</button>
- <div class="details" id="details${index}">
- <b>Diameter:</b> ${planet.diameter}<br>
- <b>Temperature:</b> ${planet.temperature}<br>
- <b>Distance from Sun:</b> ${planet.distance}<br><br>
- <b>Did you know?</b><br>${planet.fact}
- </div>
- </div>
- `;
- grid.appendChild(card);
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
-function showDetails(index){
- const detail=document.getElementById("details"+index);
- detail.style.display=
- detail.style.display==="block"?"none":"block";
-}
-</script>
-<script>
-function toggleMenu() {
-  const navLinks = document.getElementById("navLinks");
-  const menuBtn = document.getElementById("menuBtn");
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
 
-  navLinks.classList.toggle("active");
+/* PLANET INFORMATION */
 
-  const isOpen = navLinks.classList.contains("active");
-  menuBtn.setAttribute("aria-expanded", isOpen);
+const planets = [
+  {
+    name: "Mercury",
+    type: "TERRESTRIAL PLANET",
+    color: "#a9a49c",
+    glow: "rgba(180,175,165,.3)",
+    size: "65px",
+    description: "The smallest planet and closest to the Sun.",
+    diameter: "4,879 km",
+    temperature: "About 167°C average",
+    distance: "57.9 million km",
+    fact: "A year on Mercury lasts just 88 Earth days."
+  },
+  {
+    name: "Venus",
+    type: "TERRESTRIAL PLANET",
+    color: "#dca66c",
+    glow: "rgba(230,165,95,.35)",
+    size: "83px",
+    description: "A brilliant world with an extremely hot surface.",
+    diameter: "12,104 km",
+    temperature: "About 465°C",
+    distance: "108.2 million km",
+    fact: "Venus is the hottest planet in our Solar System."
+  },
+  {
+    name: "Earth",
+    type: "TERRESTRIAL PLANET",
+    color: "#2689e9",
+    glow: "rgba(50,140,255,.4)",
+    size: "88px",
+    description: "Our home planet, filled with life and oceans.",
+    diameter: "12,742 km",
+    temperature: "About 15°C average",
+    distance: "149.6 million km",
+    fact: "Earth is the only known planet with life."
+  },
+  {
+    name: "Mars",
+    type: "TERRESTRIAL PLANET",
+    color: "#c65e3d",
+    glow: "rgba(235,95,60,.35)",
+    size: "73px",
+    description: "The red planet with mountains and ancient valleys.",
+    diameter: "6,779 km",
+    temperature: "About -65°C average",
+    distance: "227.9 million km",
+    fact: "Mars has the enormous volcano Olympus Mons."
+  },
+  {
+    name: "Jupiter",
+    type: "GAS GIANT",
+    color: "#bd916d",
+    glow: "rgba(215,160,110,.3)",
+    size: "115px",
+    description: "A giant planet with powerful storms and cloud bands.",
+    diameter: "139,820 km",
+    temperature: "About -110°C at cloud tops",
+    distance: "778.6 million km",
+    fact: "Jupiter's Great Red Spot is a gigantic storm."
+  },
+  {
+    name: "Saturn",
+    type: "GAS GIANT",
+    color: "#d7bc8d",
+    glow: "rgba(235,195,130,.3)",
+    size: "98px",
+    description: "Famous for its spectacular system of rings.",
+    diameter: "116,460 km",
+    temperature: "About -140°C at cloud tops",
+    distance: "1.43 billion km",
+    fact: "Saturn's rings are made mostly of ice and rocky particles."
+  },
+  {
+    name: "Uranus",
+    type: "ICE GIANT",
+    color: "#82d7dc",
+    glow: "rgba(100,220,230,.3)",
+    size: "87px",
+    description: "A cold blue-green world that rotates on its side.",
+    diameter: "50,724 km",
+    temperature: "About -195°C",
+    distance: "2.87 billion km",
+    fact: "Uranus has an axial tilt of about 98 degrees."
+  },
+  {
+    name: "Neptune",
+    type: "ICE GIANT",
+    color: "#315dd7",
+    glow: "rgba(55,100,255,.4)",
+    size: "85px",
+    description: "A distant blue world with powerful winds.",
+    diameter: "49,244 km",
+    temperature: "About -200°C",
+    distance: "4.5 billion km",
+    fact: "Neptune has some of the fastest winds in the Solar System."
+  }
+];
+
+const planetGrid = document.getElementById("planetGrid");
+
+planets.forEach((planet, index) => {
+  const card = document.createElement("article");
+
+  card.className = "planet-card";
+
+  const planetClass = planet.name.toLowerCase();
+
+  card.innerHTML = `
+    <div class="planet-visual">
+      <div class="planet ${planetClass}"
+        style="
+          --planet: ${planet.color};
+          --glow: ${planet.glow};
+          --size: ${planet.size};
+        ">
+      </div>
+    </div>
+
+    <h3>${planet.name}</h3>
+    <div class="planet-type">${planet.type}</div>
+    <p>${planet.description}</p>
+
+    <button class="detail-btn" onclick="showPlanetDetails(${index})">
+      EXPLORE PLANET +
+    </button>
+
+    <div class="planet-details" id="planetDetails${index}">
+      <strong>Diameter:</strong> ${planet.diameter}<br>
+      <strong>Temperature:</strong> ${planet.temperature}<br>
+      <strong>Distance from Sun:</strong> ${planet.distance}<br>
+      <strong>Interesting fact:</strong> ${planet.fact}
+    </div>
+  `;
+
+  planetGrid.appendChild(card);
+});
+
+/* PLANET DETAILS */
+
+function showPlanetDetails(index) {
+  const details = document.getElementById("planetDetails" + index);
+  const button = details.previousElementSibling;
+
+  details.classList.toggle("show");
+
+  button.textContent = details.classList.contains("show")
+    ? "CLOSE DETAILS −"
+    : "EXPLORE PLANET +";
 }
+
+/* SPACE QUIZ QUESTIONS */
+
+const spaceQuestions = [
+  {
+    q: "Which planet is closest to the Sun?",
+    a: ["Venus", "Mercury", "Earth", "Mars"],
+    c: 1,
+    e: "Mercury is the closest planet to the Sun. It completes one orbit in about 88 Earth days."
+  },
+  {
+    q: "Which planet is the hottest in our Solar System?",
+    a: ["Mercury", "Mars", "Venus", "Jupiter"],
+    c: 2,
+    e: "Venus is the hottest planet because its thick atmosphere traps heat through an intense greenhouse effect."
+  },
+  {
+    q: "How many natural moons does Earth have?",
+    a: ["One", "Two", "Three", "Four"],
+    c: 0,
+    e: "Earth has one natural satellite: the Moon."
+  },
+  {
+    q: "Why does Mars appear reddish?",
+    a: ["Frozen water", "Iron oxide dust", "Blue clouds", "Volcanic ice"],
+    c: 1,
+    e: "Iron oxide, commonly known as rust, gives Mars its reddish appearance."
+  },
+  {
+    q: "Which is the largest planet in our Solar System?",
+    a: ["Saturn", "Neptune", "Jupiter", "Earth"],
+    c: 2,
+    e: "Jupiter is the largest planet in our Solar System."
+  },
+  {
+    q: "What are Saturn's famous rings mainly made of?",
+    a: ["Hot gases", "Ice and rocky particles", "Liquid water", "Dust clouds only"],
+    c: 1,
+    e: "Saturn's rings consist mainly of pieces of water ice, along with rocky material and dust."
+  },
+  {
+    q: "Which planet rotates almost on its side?",
+    a: ["Venus", "Uranus", "Mercury", "Mars"],
+    c: 1,
+    e: "Uranus has an extreme axial tilt of about 98 degrees."
+  },
+  {
+    q: "Which planet is farthest from the Sun?",
+    a: ["Uranus", "Saturn", "Neptune", "Jupiter"],
+    c: 2,
+    e: "Neptune is the eighth and most distant planet from the Sun."
+  },
+  {
+    q: "What is the Sun?",
+    a: ["A planet", "A moon", "A star", "An asteroid"],
+    c: 2,
+    e: "The Sun is a star at the centre of our Solar System."
+  },
+  {
+    q: "Between which two planets is the main asteroid belt located?",
+    a: ["Earth and Mars", "Mars and Jupiter", "Jupiter and Saturn", "Venus and Earth"],
+    c: 1,
+    e: "The main asteroid belt lies between the orbits of Mars and Jupiter."
+  }
+];
+
+/* QUIZ VARIABLES */
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+/* LOAD QUESTION */
+
+function loadQuizQuestion() {
+  const q = spaceQuestions[quizIndex];
+
+  quizAnswered = false;
+
+  document.getElementById("quizNumber").textContent =
+    `QUESTION ${quizIndex + 1} / ${spaceQuestions.length}`;
+
+  document.getElementById("quizPoints").textContent =
+    `⭐ ${quizScore} POINTS`;
+
+  document.getElementById("quizProgress").style.width =
+    `${(quizIndex / spaceQuestions.length) * 100}%`;
+
+  document.getElementById("quizQuestion").textContent = q.q;
+
+  const options = document.getElementById("quizOptions");
+
+  options.innerHTML = "";
+
+  q.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+    button.textContent =
+      String.fromCharCode(65 + index) + ". " + answer;
+
+    button.onclick = () => checkQuizAnswer(index);
+
+    options.appendChild(button);
+  });
+
+  document.getElementById("quizFeedback").style.display = "none";
+  document.getElementById("quizNext").style.display = "none";
+}
+
+/* CHECK ANSWER */
+
+function checkQuizAnswer(selected) {
+  if (quizAnswered) return;
+
+  quizAnswered = true;
+
+  const q = spaceQuestions[quizIndex];
+  const buttons = document.querySelectorAll(".quiz-option");
+  const feedback = document.getElementById("quizFeedback");
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === q.c) {
+      button.classList.add("correct");
+    } else if (index === selected) {
+      button.classList.add("wrong");
+    }
+  });
+
+  if (selected === q.c) {
+    quizScore++;
+
+    feedback.innerHTML =
+      "<strong>🎉 Brilliant! That's correct!</strong>" + q.e;
+
+  } else {
+    feedback.innerHTML =
+      "<strong>💫 Good try! Keep learning!</strong>" + q.e;
+  }
+
+  feedback.style.display = "block";
+
+  document.getElementById("quizPoints").textContent =
+    `⭐ ${quizScore} POINTS`;
+
+  const nextButton = document.getElementById("quizNext");
+
+  nextButton.textContent =
+    quizIndex === spaceQuestions.length - 1
+      ? "SEE MY RESULTS 🏆"
+      : "NEXT QUESTION →";
+
+  nextButton.style.display = "inline-block";
+}
+
+/* NEXT QUESTION */
+
+function nextQuizQuestion() {
+  if (!quizAnswered) return;
+
+  quizIndex++;
+
+  if (quizIndex >= spaceQuestions.length) {
+    finishSpaceQuiz();
+  } else {
+    loadQuizQuestion();
+  }
+}
+
+/* FINISH QUIZ */
+
+function finishSpaceQuiz() {
+  document.getElementById("quizGame").style.display = "none";
+  document.getElementById("quizResult").style.display = "block";
+
+  let title;
+  let message;
+  let trophy;
+
+  if (quizScore === 10) {
+    title = "GALAXY MASTER!";
+    message = "PERFECT SCORE! You are a true master of the Solar System. The galaxy is celebrating you!";
+    trophy = "🏆";
+
+  } else if (quizScore >= 8) {
+    title = "SPACE GENIUS!";
+    message = "Amazing performance! You know the universe very well. Keep shining among the stars!";
+    trophy = "🥇";
+
+  } else if (quizScore >= 5) {
+    title = "STAR EXPLORER!";
+    message = "Great effort! Your space knowledge is growing. Keep exploring and discovering!";
+    trophy = "🌟";
+
+  } else {
+    title = "COSMIC BEGINNER!";
+    message = "Every great explorer starts somewhere. Learn a little more and try again. You can do it!";
+    trophy = "🪐";
+  }
+
+  document.getElementById("quizTrophy").textContent = trophy;
+
+  document.getElementById("quizFinalScore").textContent =
+    `${quizScore} / ${spaceQuestions.length}`;
+
+  document.getElementById("quizMessage").textContent = title;
+
+  document.getElementById("quizAchievement").textContent = message;
+
+  document.getElementById("quizProgress").style.width = "100%";
+
+  if (quizScore >= 5) {
+    launchQuizConfetti();
+  }
+}
+
+/* CELEBRATION */
+
+function launchQuizConfetti() {
+  const celebration = document.getElementById("quizCelebration");
+
+  const symbols = ["⭐", "✨", "🌟", "🎉", "🚀", "💫", "🏆"];
+
+  celebration.innerHTML = "";
+
+  for (let i = 0; i < 55; i++) {
+    const particle = document.createElement("div");
+
+    particle.className = "quiz-confetti";
+
+    particle.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + "%";
+
+    particle.style.animationDelay =
+      Math.random() * 1.5 + "s";
+
+    particle.style.animationDuration =
+      2 + Math.random() * 2 + "s";
+
+    celebration.appendChild(particle);
+  }
+
+  setTimeout(() => {
+    celebration.innerHTML = "";
+  }, 5500);
+}
+
+/* RESTART QUIZ */
+
+function restartSpaceQuiz() {
+  quizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+
+  document.getElementById("quizGame").style.display = "block";
+
+  document.getElementById("quizResult").style.display = "none";
+
+  document.getElementById("quizCelebration").innerHTML = "";
+
+  loadQuizQuestion();
+
+  document.getElementById("spaceQuiz").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+/* START QUIZ */
+
+loadQuizQuestion();
+
 </script>
+
 </body>
 </html>
-```
